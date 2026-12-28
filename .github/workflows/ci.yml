@@ -1,17 +1,16 @@
 name: C++ GTest CI
-on: [push, pull_request]
+on: push
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Install compiler & cmake
+      - uses: actions/checkout@v4
+      - name: install
         run: sudo apt update && sudo apt install -y g++ cmake
-      - name: Configure
+      - name: cmake
         run: cmake -B build
-      - name: Build
+      - name: build
         run: cmake --build build
-      - name: Run tests
+      - name: test
         run: cd build && ctest
