@@ -11,7 +11,10 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(test_calc test_calculator.cpp calculator.cpp)
-target_link_libraries(test_calc gtest_main)
+enable_testing()
+
+add_executable(test_calculator test_calculator.cpp calculator.cpp)
+target_link_libraries(test_calculator gtest_main)
+
 include(GoogleTest)
-gtest_discover_tests(test_calc)
+gtest_discover_tests(test_calculator)
